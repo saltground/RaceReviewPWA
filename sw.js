@@ -1,5 +1,5 @@
 // Service Worker for RaceReviewPWA
-const CACHE_NAME = 'race-review-pwa-v20261111_1905';
+const CACHE_NAME = 'race-review-pwa-v20261210_2158';
 
 // Service Worker 内で IndexedDB (localforage) を直接利用可能にする
 try {

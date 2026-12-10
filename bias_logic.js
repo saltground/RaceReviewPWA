@@ -247,12 +247,15 @@ function renderWinningTime() {
     const venueData = (biasData.winning_time || {})[venue] || {};
 
     const rows = [];
+    const validConditions = ['良', '稍重', '重', '不良'];
     function collectRowsForSurface(surf) {
+        if (!surf || surf === 'Unknown') return;
         const surfData = venueData[surf] || {};
         for (const dist in surfData) {
             const classData = surfData[dist] || {};
             const condMap = classData[wtClass] || {};
             for (const cond in condMap) {
+                if (!validConditions.includes(cond)) continue;
                 if (condition && cond !== condition) continue;
                 rows.push({ dist: parseInt(dist) || 0, cond: cond, avg: condMap[cond].avg, n: condMap[cond].n });
             }
@@ -270,7 +273,10 @@ function renderWinningTime() {
         return;
     }
 
-    rows.sort(function(a, b) { return a.dist - b.dist; });
+    rows.sort(function(a, b) {
+        if (a.dist !== b.dist) return a.dist - b.dist;
+        return validConditions.indexOf(a.cond) - validConditions.indexOf(b.cond);
+    });
 
     function secsToTime(s) {
         if (!s) return '—';
